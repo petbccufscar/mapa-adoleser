@@ -1,0 +1,270 @@
+--progress is a global compose flag, better use `docker compose --progress xx build ...
+time="2026-11-17T11:36:19-03:00" level=warning msg="/home/pedro/Documents/LucasMarques/PEWT/mapa-adoleser/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Image mapa-adoleser-frontend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 620B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 432B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/nginx:alpine
+#3 ...
+
+#4 [internal] load metadata for ghcr.io/cirruslabs/flutter:stable
+#4 DONE 0.5s
+
+#3 [internal] load metadata for docker.io/library/nginx:alpine
+#3 DONE 1.4s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 146B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 10.33kB 0.0s done
+#6 DONE 0.0s
+
+#7 [build 1/6] FROM ghcr.io/cirruslabs/flutter:stable@sha256:46691e311715845de03a3ba4753a475476936805b29431b1f00f1816981033f8
+#7 resolve ghcr.io/cirruslabs/flutter:stable@sha256:46691e311715845de03a3ba4753a475476936805b29431b1f00f1816981033f8 0.0s done
+#7 DONE 0.0s
+
+#8 [build 2/6] WORKDIR /app
+#8 CACHED
+
+#9 [stage-1 1/3] FROM docker.io/library/nginx:alpine@sha256:fed7e14be83cbd2661a75cdc5b872d936cf155d46c327084d30b8df19ae88d72
+#9 resolve docker.io/library/nginx:alpine@sha256:fed7e14be83cbd2661a75cdc5b872d936cf155d46c327084d30b8df19ae88d72 0.0s done
+#9 CACHED
+
+#10 [build 3/6] COPY pubspec.yaml pubspec.lock ./
+#10 DONE 0.0s
+
+#11 [build 4/6] RUN flutter pub get
+#11 0.339    Woah! You appear to be trying to run flutter as root.
+#11 0.339    We strongly recommend running the flutter tool without superuser privileges.
+#11 0.339   /
+#11 0.339 📎
+#11 0.862 Resolving dependencies...
+#11 1.987 Downloading packages...
+#11 20.97   async 2.13.0 (2.13.1 available)
+#11 20.97   carousel_slider 5.1.1 (5.1.2 available)
+#11 20.97   chalkdart 3.0.5 (3.1.0 available)
+#11 20.97 > characters 1.4.1 (was 1.4.0)
+#11 20.97   clock 1.1.2 (1.1.3 available)
+#11 20.97 + crypto 3.0.8
+#11 20.97   cupertino_icons 1.0.8 (2.0.0 available)
+#11 20.97   ffi 2.1.4 (2.2.0 available)
+#11 20.97 + fixnum 1.1.1
+#11 20.97 + flutter_map 6.2.1 (8.3.2 available)
+#11 20.97   flutter_svg 2.2.0 (2.4.0 available)
+#11 20.97 + geolocator 13.0.4 (14.1.2 available)
+#11 20.97 + geolocator_android 4.6.2 (5.2.1 available)
+#11 20.97 + geolocator_apple 2.4.3
+#11 20.97 + geolocator_platform_interface 4.4.1
+#11 20.97 + geolocator_web 4.1.4
+#11 20.97 + geolocator_windows 0.2.5
+#11 20.97   glob 2.1.3 (2.2.0 available)
+#11 20.97   go_router 15.1.3 (18.1.4 available)
+#11 20.97   http 1.5.0 (1.6.0 available)
+#11 20.97   intl 0.20.2 (0.20.3 available)
+#11 20.97 + latlong2 0.9.1 (0.10.1 available)
+#11 20.97   lints 6.0.0 (6.1.0 available)
+#11 20.97 + lists 1.0.1
+#11 20.97 + logger 2.8.0
+#11 20.97 > matcher 0.12.19 (was 0.12.17) (0.12.20 available)
+#11 20.97 > material_color_utilities 0.13.0 (was 0.11.1) (0.13.1 available)
+#11 20.97   material_symbols_icons 4.2867.0 (4.2960.0 available)
+#11 20.97 > meta 1.18.0 (was 1.17.0) (1.19.0 available)
+#11 20.97 + mgrs_dart 2.0.0 (3.0.0 available)
+#11 20.97   path_provider_linux 2.2.1 (2.2.2 available)
+#11 20.97   path_provider_platform_interface 2.1.2 (2.1.3 available)
+#11 20.97   petitparser 6.1.0 (7.1.0 available)
+#11 20.97   pinput 5.0.1 (7.0.0 available)
+#11 20.97   platform 3.1.6 (3.2.0 available)
+#11 20.97 + polylabel 1.0.1
+#11 20.97 + proj4dart 2.1.0 (3.0.0 available)
+#11 20.97   shared_preferences 2.5.3 (2.5.6 available)
+#11 20.97   shared_preferences_android 2.4.11 (2.5.5 available)
+#11 20.97   shared_preferences_foundation 2.5.4 (2.6.2 available)
+#11 20.97   shared_preferences_platform_interface 2.4.1 (2.4.2 available)
+#11 20.97   source_span 1.10.1 (1.10.2 available)
+#11 20.97   stack_trace 1.12.1 (1.12.2 available)
+#11 20.97 > test_api 0.7.11 (was 0.7.7) (0.7.15 available)
+#11 20.97 + unicode 0.3.1 (1.1.9 available)
+#11 20.97 + uuid 4.6.0
+#11 20.97   vector_graphics 1.1.19 (1.3.1 available)
+#11 20.97   vector_graphics_codec 1.1.13 (1.2.0 available)
+#11 20.97   vector_graphics_compiler 1.1.18 (1.3.6 available)
+#11 20.97   vector_math 2.2.0 (2.4.4 available)
+#11 20.97   vm_service 15.0.0 (15.4.0 available)
+#11 20.97   web 1.1.1 (1.1.2 available)
+#11 20.97 + wkt_parser 2.0.0
+#11 20.97   xml 6.5.0 (7.1.0 available)
+#11 20.97 Changed 23 dependencies!
+#11 20.97 42 packages have newer versions incompatible with dependency constraints.
+#11 20.97 Try `flutter pub outdated` for more information.
+#11 DONE 22.0s
+
+#12 [build 5/6] COPY . .
+#12 DONE 0.2s
+
+#13 [build 6/6] RUN flutter build web --release
+#13 0.290    Woah! You appear to be trying to run flutter as root.
+#13 0.290    We strongly recommend running the flutter tool without superuser privileges.
+#13 0.290   /
+#13 0.290 📎
+#13 0.645 [1/1] Web SDK                                                       5.5s
+#13 7.583 Resolving dependencies...
+#13 8.398 Downloading packages...
+#13 8.475   async 2.13.0 (2.13.1 available)
+#13 8.475   carousel_slider 5.1.1 (5.1.2 available)
+#13 8.475   chalkdart 3.0.5 (3.1.0 available)
+#13 8.475 > characters 1.4.1 (was 1.4.0)
+#13 8.475   clock 1.1.2 (1.1.3 available)
+#13 8.475 + crypto 3.0.8
+#13 8.475   cupertino_icons 1.0.8 (2.0.0 available)
+#13 8.475   ffi 2.1.4 (2.2.0 available)
+#13 8.475 + fixnum 1.1.1
+#13 8.475 + flutter_map 6.2.1 (8.3.2 available)
+#13 8.475   flutter_svg 2.2.0 (2.4.0 available)
+#13 8.475 + geolocator 13.0.4 (14.1.2 available)
+#13 8.475 + geolocator_android 4.6.2 (5.2.1 available)
+#13 8.475 + geolocator_apple 2.4.3
+#13 8.475 + geolocator_platform_interface 4.4.1
+#13 8.475 + geolocator_web 4.1.4
+#13 8.475 + geolocator_windows 0.2.5
+#13 8.475   glob 2.1.3 (2.2.0 available)
+#13 8.475   go_router 15.1.3 (18.1.4 available)
+#13 8.475   http 1.5.0 (1.6.0 available)
+#13 8.475   intl 0.20.2 (0.20.3 available)
+#13 8.475 + latlong2 0.9.1 (0.10.1 available)
+#13 8.475   lints 6.0.0 (6.1.0 available)
+#13 8.475 + lists 1.0.1
+#13 8.475 + logger 2.8.0
+#13 8.475 > matcher 0.12.19 (was 0.12.17) (0.12.20 available)
+#13 8.475 > material_color_utilities 0.13.0 (was 0.11.1) (0.13.1 available)
+#13 8.475   material_symbols_icons 4.2867.0 (4.2960.0 available)
+#13 8.475 > meta 1.18.0 (was 1.17.0) (1.19.0 available)
+#13 8.475 + mgrs_dart 2.0.0 (3.0.0 available)
+#13 8.475   path_provider_linux 2.2.1 (2.2.2 available)
+#13 8.475   path_provider_platform_interface 2.1.2 (2.1.3 available)
+#13 8.475   petitparser 6.1.0 (7.1.0 available)
+#13 8.475   pinput 5.0.1 (7.0.0 available)
+#13 8.475   platform 3.1.6 (3.2.0 available)
+#13 8.475 + polylabel 1.0.1
+#13 8.475 + proj4dart 2.1.0 (3.0.0 available)
+#13 8.475   shared_preferences 2.5.3 (2.5.6 available)
+#13 8.475   shared_preferences_android 2.4.11 (2.5.5 available)
+#13 8.475   shared_preferences_foundation 2.5.4 (2.6.2 available)
+#13 8.475   shared_preferences_platform_interface 2.4.1 (2.4.2 available)
+#13 8.475   source_span 1.10.1 (1.10.2 available)
+#13 8.475   stack_trace 1.12.1 (1.12.2 available)
+#13 8.475 > test_api 0.7.11 (was 0.7.7) (0.7.15 available)
+#13 8.475 + unicode 0.3.1 (1.1.9 available)
+#13 8.475 + uuid 4.6.0
+#13 8.475   vector_graphics 1.1.19 (1.3.1 available)
+#13 8.475   vector_graphics_codec 1.1.13 (1.2.0 available)
+#13 8.475   vector_graphics_compiler 1.1.18 (1.3.6 available)
+#13 8.475   vector_math 2.2.0 (2.4.4 available)
+#13 8.475   vm_service 15.0.0 (15.4.0 available)
+#13 8.475   web 1.1.1 (1.1.2 available)
+#13 8.475 + wkt_parser 2.0.0
+#13 8.475   xml 6.5.0 (7.1.0 available)
+#13 8.476 Changed 23 dependencies!
+#13 8.477 42 packages have newer versions incompatible with dependency constraints.
+#13 8.477 Try `flutter pub outdated` for more information.
+#13 9.210 Compiling lib/main.dart for the Web...                          
+#13 78.52 Wasm dry run succeeded. Consider building and testing your application with the `--wasm` flag. See docs for more info: https://docs.flutter.dev/platform-integration/web/wasm
+#13 78.52 Use --no-wasm-dry-run to disable these warnings.
+#13 78.54 Target dart2js failed: ProcessException: Process exited abnormally with exit code 1:
+#13 78.54 lib/presentation/ui/pages/about/about_page.dart:33:31:
+#13 78.54 Error: Can't find ')' to match '('.
+#13 78.54                 ConstrainedBox(
+#13 78.54                               ^
+#13 78.54 lib/presentation/ui/pages/about/about_page.dart:33:31:
+#13 78.54 Error: Too many positional arguments: 0 allowed, but 4 found.
+#13 78.54                 ConstrainedBox(
+#13 78.54                               ^
+#13 78.54 /sdks/flutter/packages/flutter/lib/src/widgets/basic.dart:2838:3:
+#13 78.54 Info: Found this candidate, but the arguments don't match.
+#13 78.54   ConstrainedBox({super.key, required this.constraints, super.child})
+#13 78.54   ^^^^^^^^^^^^^^
+#13 78.54 Error: Compilation failed.
+#13 78.54   Command: /sdks/flutter/bin/cache/dart-sdk/bin/dart compile js --platform-binaries=/sdks/flutter/bin/cache/flutter_web_sdk/kernel --invoker=flutter_tool -Ddart.vm.product=true -DFLUTTER_VERSION=3.44.0 -DFLUTTER_CHANNEL=[user-branch] -DFLUTTER_GIT_URL=unknown source -DFLUTTER_FRAMEWORK_REVISION=559ffa3f75 -DFLUTTER_ENGINE_REVISION=4c525dac5e -DFLUTTER_DART_VERSION=3.12.0 -DFLUTTER_WEB_USE_SKIA=true -DFLUTTER_WEB_USE_SKWASM=false -DFLUTTER_WEB_CANVASKIT_URL=https://www.gstatic.com/flutter-canvaskit/4c525dac5ebe5971c5708ef73558ed8edcf4a362/ --native-null-assertions --no-source-maps -O4 --minify -o /app/.dart_tool/flutter_build/01c731f0964da8bda8c731e63d375bbb/app.dill --packages=/app/.dart_tool/package_config.json --cfe-only /app/.dart_tool/flutter_build/01c731f0964da8bda8c731e63d375bbb/main.dart
+#13 78.54 #0      RunResult.throwException (package:flutter_tools/src/base/process.dart:153:5)
+#13 78.54 #1      _DefaultProcessUtils.run (package:flutter_tools/src/base/process.dart:379:19)
+#13 78.54 <asynchronous suspension>
+#13 78.54 #2      Dart2JSTarget.build (package:flutter_tools/src/build_system/targets/web.dart:208:5)
+#13 78.54 <asynchronous suspension>
+#13 78.54 #3      _BuildInstance._invokeInternal (package:flutter_tools/src/build_system/build_system.dart:937:9)
+#13 78.54 <asynchronous suspension>
+#13 78.54 #4      Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+#13 78.54 <asynchronous suspension>
+#13 78.54 #5      _BuildInstance.invokeTarget (package:flutter_tools/src/build_system/build_system.dart:875:32)
+#13 78.54 <asynchronous suspension>
+#13 78.54 #6      Future.wait.<anonymous closure> (dart:async/future.dart:546:21)
+#13 78.54 <asynchronous suspension>
+#13 78.54 #7      _BuildInstance.invokeTarget (package:flutter_tools/src/build_system/build_system.dart:875:32)
+#13 78.54 <asynchronous suspension>
+#13 78.54 #8      FlutterBuildSystem.build (package:flutter_tools/src/build_system/build_system.dart:684:16)
+#13 78.54 <asynchronous suspension>
+#13 78.54 #9      WebBuilder.buildWeb (package:flutter_tools/src/web/compile.dart:107:34)
+#13 78.54 <asynchronous suspension>
+#13 78.54 #10     BuildWebCommand.runCommand (package:flutter_tools/src/commands/build_web.dart:293:5)
+#13 78.54 <asynchronous suspension>
+#13 78.54 #11     FlutterCommand.run.<anonymous closure> (package:flutter_tools/src/runner/flutter_command.dart:1630:27)
+#13 78.54 <asynchronous suspension>
+#13 78.54 #12     AppContext.run.<anonymous closure> (package:flutter_tools/src/base/context.dart:154:19)
+#13 78.54 <asynchronous suspension>
+#13 78.54 #13     CommandRunner.runCommand (package:args/command_runner.dart:212:13)
+#13 78.54 <asynchronous suspension>
+#13 78.54 #14     FlutterCommandRunner.runCommand.<anonymous closure> (package:flutter_tools/src/runner/flutter_command_runner.dart:496:9)
+#13 78.54 <asynchronous suspension>
+#13 78.54 #15     AppContext.run.<anonymous closure> (package:flutter_tools/src/base/context.dart:154:19)
+#13 78.54 <asynchronous suspension>
+#13 78.54 #16     FlutterCommandRunner.runCommand (package:flutter_tools/src/runner/flutter_command_runner.dart:431:5)
+#13 78.54 <asynchronous suspension>
+#13 78.54 #17     FlutterCommandRunner.run.<anonymous closure> (package:flutter_tools/src/runner/flutter_command_runner.dart:307:33)
+#13 78.54 <asynchronous suspension>
+#13 78.54 #18     run.<anonymous closure>.<anonymous closure> (package:flutter_tools/runner.dart:104:11)
+#13 78.54 <asynchronous suspension>
+#13 78.54 #19     AppContext.run.<anonymous closure> (package:flutter_tools/src/base/context.dart:154:19)
+#13 78.54 <asynchronous suspension>
+#13 78.54 #20     main (package:flutter_tools/executable.dart:103:3)
+#13 78.54 <asynchronous suspension>
+#13 78.54 
+#13 78.54 Compiling lib/main.dart for the Web...                             69.3s
+#13 78.56 Error: Failed to compile application for the Web.
+#13 ERROR: process "/bin/sh -c flutter build web --release" did not complete successfully: exit code: 1
+------
+ > [build 6/6] RUN flutter build web --release:
+78.54 <asynchronous suspension>
+78.54 #18     run.<anonymous closure>.<anonymous closure> (package:flutter_tools/runner.dart:104:11)
+78.54 <asynchronous suspension>
+78.54 #19     AppContext.run.<anonymous closure> (package:flutter_tools/src/base/context.dart:154:19)
+78.54 <asynchronous suspension>
+78.54 #20     main (package:flutter_tools/executable.dart:103:3)
+78.54 <asynchronous suspension>
+78.54 
+78.54 Compiling lib/main.dart for the Web...                             69.3s
+78.56 Error: Failed to compile application for the Web.
+------
+Dockerfile:10
+
+--------------------
+
+   8 |     
+
+   9 |     COPY . .
+
+  10 | >>> RUN flutter build web --release
+
+  11 |     
+
+  12 |     # Stage 2: Serve with nginx
+
+--------------------
+
+failed to solve: process "/bin/sh -c flutter build web --release" did not complete successfully: exit code: 1
+
