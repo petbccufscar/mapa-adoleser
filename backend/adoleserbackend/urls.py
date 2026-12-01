@@ -10,6 +10,7 @@ from .views import (
     CategoryListView,
     ChangePasswordView,
     CustomTokenObtainPairView,
+    FavoriteViewSet,
     HomeSummaryView,
     InstanceReviewViewSet,
     InstanceViewSet,
@@ -25,6 +26,7 @@ router.register(r"instances", InstanceViewSet, basename="instance")
 router.register(r"instance-reviews", InstanceReviewViewSet, basename="instancereview")
 router.register(r"activity-reviews", ActivityReviewViewSet, basename="activityreview")
 router.register(r"activities", ActivityViewSet, basename="activity")
+router.register(r"favorites", FavoriteViewSet, basename="favorite")
 
 urlpatterns = [
     path("home/", HomeSummaryView.as_view(), name="home-summary"),

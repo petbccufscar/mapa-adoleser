@@ -13,6 +13,7 @@ import 'package:responsive_framework/responsive_framework.dart';
 import 'core/theme/app_theme.dart';
 import 'presentation/routes/app_router.dart';
 import 'providers/theme_provider.dart';
+import 'providers/favorite_provider.dart';
 
 /// Ponto de entrada da aplicação.
 /// Inicializa o app, configura os temas e define a tela inicial.
@@ -30,6 +31,7 @@ void main() {
     ChangeNotifierProvider(create: (_) => ContactProvider()),
     ChangeNotifierProvider(create: (_) => ThemeProvider()),
     ChangeNotifierProvider(create: (_) => ActivitySearchProvider()),
+    ChangeNotifierProvider(create: (_) => FavoriteProvider()),
     ChangeNotifierProvider(
       create: (_) => ProfileProvider(),
       child: ProfilePage(),

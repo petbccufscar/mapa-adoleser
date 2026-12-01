@@ -21,4 +21,7 @@ class ApiConstants {
   // Endpoints de instâncias
   static const String instances = '$baseUrl/api/instances/';
   static String instanceById(String id) => '$baseUrl/api/instances/$id/';
+
+  // Endpoints de favoritos
+  static const String favorites = '$baseUrl/api/favorites/';
 }

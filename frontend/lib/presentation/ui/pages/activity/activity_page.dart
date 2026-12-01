@@ -14,6 +14,7 @@ import 'package:mapa_adoleser/presentation/ui/widgets/drawer/custom_drawer.dart'
 import 'package:mapa_adoleser/presentation/ui/widgets/horizontal_arrow_list.dart';
 import 'package:mapa_adoleser/providers/activity_provider.dart';
 import 'package:mapa_adoleser/providers/auth_provider.dart';
+import 'package:mapa_adoleser/providers/favorite_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 import 'package:web/web.dart' as web;
@@ -485,6 +486,10 @@ class _ActivityPageState extends State<ActivityPage> {
       if (!mounted) return;
 
       context.read<ActivityProvider>().getActivityById(widget.id);
+      final token = context.read<AuthProvider>().user?.accessToken;
+      if (token != null) {
+        context.read<FavoriteProvider>().loadFavorites(token);
+      }
     });
   }
 
@@ -502,6 +507,7 @@ class _ActivityPageState extends State<ActivityPage> {
   Widget build(BuildContext context) {
     final auth = context.watch<AuthProvider>();
     final activityProvider = context.watch<ActivityProvider>();
+    final favoriteProvider = context.watch<FavoriteProvider>();
 
     return Scaffold(
       appBar: CustomAppBar(isLoggedIn: auth.isLoggedIn),
@@ -564,9 +570,48 @@ class _ActivityPageState extends State<ActivityPage> {
                         runSpacing: 6,
                         children: [
                           FilledButton.icon(
-                            onPressed: () {},
-                            label: Text('Favoritar'),
-                            icon: Icon(Icons.favorite_rounded),
+                            onPressed: activityProvider.activity == null
+                                ? null
+                                : () async {
+                                    final token = auth.user?.accessToken;
+                                    if (token == null) {
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                        const SnackBar(
+                                          content: Text('Entre na sua conta para favoritar.'),
+                                        ),
+                                      );
+                                      return;
+                                    }
+
+                                    final added = await favoriteProvider.toggleFavorite(
+                                      activityProvider.activity!.id,
+                                      token,
+                                    );
+                                    if (context.mounted && !added) {
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                        SnackBar(
+                                          content: Text(
+                                            favoriteProvider.error ??
+                                                'Não foi possível atualizar o favorito.',
+                                          ),
+                                        ),
+                                      );
+                                    }
+                                  },
+                            label: Text(
+                              favoriteProvider.isFavorite(
+                                activityProvider.activity?.id ?? '',
+                              )
+                                  ? 'Remover favorito'
+                                  : 'Favoritar',
+                            ),
+                            icon: Icon(
+                              favoriteProvider.isFavorite(
+                                activityProvider.activity?.id ?? '',
+                              )
+                                  ? Icons.favorite
+                                  : Icons.favorite_border,
+                            ),
                           ),
                           FilledButton.icon(
                             onPressed: () {},

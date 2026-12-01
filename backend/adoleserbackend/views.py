@@ -9,13 +9,22 @@ from rest_framework.response import Response
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
-from .models import Activity, ActivityReview, Category, Instance, InstanceReview, User
+from .models import (
+    Activity,
+    ActivityReview,
+    Category,
+    Favorite,
+    Instance,
+    InstanceReview,
+    User,
+)
 from .permissions import IsAdminOrSuperOrReadOnly, IsOwnerOrSuperOrReadOnly
 from .serializers import (
     ActivityReviewSerializer,
     ActivitySerializer,
     CategorySerializer,
     ChangePasswordSerializer,
+    FavoriteSerializer,
     InstanceReviewSerializer,
     InstanceSerializer,
     PasswordResetRequestSerializer,
@@ -242,6 +251,20 @@ class ActivityViewSet(viewsets.ModelViewSet):
         serializer.save(
             created_by=self.request.user
         )  # Define o usuário logado como autor da atividade
+
+
+class FavoriteViewSet(viewsets.ModelViewSet):
+    serializer_class = FavoriteSerializer
+    permission_classes = [permissions.IsAuthenticated]
+    http_method_names = ["get", "post", "delete", "head", "options"]
+
+    def get_queryset(self):
+        return Favorite.objects.filter(user=self.request.user).select_related(
+            "activity", "activity__instance"
+        )
+
+    def perform_create(self, serializer):
+        serializer.save(user=self.request.user)
 
 
 class ChangePasswordView(generics.UpdateAPIView):
